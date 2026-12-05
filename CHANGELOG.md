@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 (v261205-2242)
+
+- Fixed scores not refreshing after undo
+- Made game loading more robust against BGA platform option changes
+
 ## 2026-10-11 (v261011-1857)
 
 - Added move numbers to the game log
