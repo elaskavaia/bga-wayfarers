@@ -23,13 +23,13 @@ The game is publicly released on BGA as an alpha. Real users may have existing p
 ### Build and Watch
 
 - `npm run build` - Full build (TypeScript, SCSS, and material generation)
-- `npm run build:ts` - Compile TypeScript to wayfarers.js
+- `npm run build:ts` - Compile TypeScript to modules/js/Game.js
 - `npm run build:scss` - Compile SCSS to wayfarers.css
 - `npm run watch:ts` - Watch and compile TypeScript
 - `npm run watch:scss` - Watch and compile SCSS
 - `npm run genmat` - Generate Material.php from CSV files in misc/
 
-**Never edit generated files directly** — `modules/js/Game.js`, `wayfarers.js`, `wayfarers.css`, and `modules/php/Material.php` are all build outputs. Edit the sources (`src/*.ts`, `src/css/*.scss`, `misc/*.csv`) and run `npm run build` (or the relevant sub-target) after finishing any edits.
+**Never edit generated files directly** — `modules/js/Game.js`, `wayfarers.css`, and `modules/php/Material.php` are all build outputs. Edit the sources (`src/*.ts`, `src/css/*.scss`, `misc/*.csv`) and run `npm run build` (or the relevant sub-target) after finishing any edits.
 
 ### Testing
 
@@ -103,16 +103,16 @@ State classes in modules/php/States/ handle different game phases:
 
 ### Client-Side Structure
 
-TypeScript files in src/ compile to a single wayfarers.js:
+TypeScript files in src/ compile to a single modules/js/Game.js:
 
-- **GameXBody.ts** - Main game class (extends GameMachine), entry point for client logic
-- **Game0Basics.ts** - First file in compilation order, basic definitions
+- **Game.ts** - Main game class (extends GameMachine), entry point for client logic
+- **Game0Basics.ts** - Base class, basic definitions
 - **Game1Tokens.ts** - Token rendering and management
 - **GameMachine.ts** - Client-side state machine handling
 - **LaAnimations.ts** - Animation utilities
-- TypeScript config uses `module: "none"` and `outFile: "wayfarers.js"` to concatenate all files
+- Rollup (`rollup.config.*`) bundles the ES modules from the `src/Game.ts` entry into `modules/js/Game.js`
 
-SCSS files in src/css/ compile to wayfarers.css with GameXBody.scss as the entry point.
+SCSS files in src/css/ compile to wayfarers.css with Game.scss as the entry point.
 
 ### File Naming Conventions
 
