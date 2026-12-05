@@ -930,6 +930,13 @@ final class GameTest extends TestCase {
         $this->assertArrayHasKey($tokenId, $tokens, "Token $tokenId should be in getAllDatas tokens");
     }
 
+    public function testGetAllDatas_TableOptionsOnlyGameOptions() {
+        $options = $this->game->getAllDatas()["table_options"];
+
+        $this->assertSame([101, 102], array_keys($options));
+        $this->assertSame(0, $options[101]["value"]);
+    }
+
     public function testIsTrivial_gain() {
         $op = $this->game->machine->instantiateOperation("coin", PCOLOR);
         $this->assertTrue($op->isTrivial(), "Op_gain (coin) should be trivial");
