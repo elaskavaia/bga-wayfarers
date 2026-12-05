@@ -1132,8 +1132,13 @@ class Game extends Base {
         //$newGameDatas = $this->getAllTableDatas(); // this is framework function
         //$this->notify->player($this->getActivePlayerId(), "resetInterfaceWithAllDatas", "", $newGameDatas); // this is notification to reset all data
         $this->notify->all("message", "setup is done", []);
-        $this->notify->all("undoRestorePoint", "", []);
+        $this->sendReloadAllNotification();
         $this->gamestate->jumpToState(StateConstants::STATE_GAME_DISPATCH);
+    }
+
+    /** Built-in BGA notif name: client refetches gamedatas and rebuilds the UI; handler reads bgaPlayerScores. */
+    function sendReloadAllNotification() {
+        $this->notify->all("undoRestorePoint", "", ["bgaPlayerScores" => $this->playerScore->getAll()]);
     }
 
     function debug_dumpMachineDb() {

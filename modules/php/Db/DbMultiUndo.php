@@ -321,9 +321,8 @@ class DbMultiUndo {
             $player_id
         );
 
-        // Trigger BGA client-side full state refresh after restore — without this the UI keeps
-        // showing the post-action state even though the DB has been reverted.
-        $this->game->notify->all("undoRestorePoint", "", []);
+        // Without it the DB reverts but the UI keeps showing the post-action state.
+        $this->game->sendReloadAllNotification();
 
         $this->notifyUndoMoveMeta($meta);
     }
