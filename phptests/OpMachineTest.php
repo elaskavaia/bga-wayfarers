@@ -20,9 +20,12 @@ final class OpMachineTest extends TestCase {
         for ($i = 0; $i < 3; $i++) {
             $this->game->machine->queue("nop", PCOLOR);
         }
-        $this->expectOutputRegex("/did not settle in 2 rounds, top: nop/");
-        $this->expectException(UserException::class);
-        $this->expectExceptionMessage("top: nop");
-        $this->game->machine->dispatchAll(2);
+        try {
+            $this->game->machine->dispatchAll(2);
+            $this->fail("expected UserException");
+        } catch (UserException $e) {
+            $this->assertStringContainsString("top: nop", $e->getMessage());
+        }
+        $this->assertMatchesRegularExpression("/did not settle in 2 rounds, top: nop/", $this->game->_errors[0] ?? "");
     }
 }
